@@ -103,14 +103,6 @@ questions these were nominated against are in [research questions](researchquest
 
 ## Life, sentience, and intelligence
 
-- **Reed Bender, Karina Kofman, Blaise Agüera y Arcas & Michael Levin, "What Lives? A
-  Meta-Analysis of Diverse Opinions on the Definition of Life" (2026)**, *Biological
-  Theory* — uses LLMs to cluster definitions of life collected from experts across
-  disciplines, and finds a continuous landscape of themes, suggesting that what has been
-  treated as a binary taxonomic problem is better seen as differentiated perspectives in
-  one conceptual space. Open access; preprint 2025.
-  <https://doi.org/10.1007/s13752-026-00544-9>
-  <https://arxiv.org/abs/2505.15849>
 - **Gregory Chaitin, "Toward a Mathematical Definition of 'Life'" (1979)**, in R. D.
   Levine & M. Tribus (eds.), *The Maximum Entropy Formalism* (MIT Press) — borrows
   compression and randomness from algorithmic information theory to measure the
