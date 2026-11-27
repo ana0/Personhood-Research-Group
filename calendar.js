@@ -62,6 +62,12 @@ function parseTime({ params, value }, fallbackZone) {
   }
 }
 
+// "2027-01-17", "17:00", "Europe/Berlin" -> the instant that wall time names there.
+export function zonedStart(date, time, timeZone) {
+  const value = `${date.replace(/-/g, '')}T${time.replace(':', '')}00`;
+  return parseTime({ params: { TZID: timeZone }, value }, timeZone)?.start ?? null;
+}
+
 // YYYY-MM-DD of an instant as seen in `timeZone`.
 const dayIn = (date, timeZone) => date.toLocaleDateString('en-CA', { timeZone });
 

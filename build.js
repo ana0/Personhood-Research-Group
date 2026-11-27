@@ -4,6 +4,7 @@
 //   MeetingNotes/YYYY-MM-DD-*.md  -> meetings/<slug>/index.html, linked from the schedule
 //   PAGES (standing documents)    -> <slug>/index.html
 //   Google Calendar (CALENDAR_ID)  -> meeting times, merged into the schedule by date
+//   sessions.json                 -> extra meeting times for dates not on the calendar
 // Anything in those dated directories without a YYYY-MM-DD- prefix is ignored.
 // A reading whose slug ends in -excerpt is a companion to that session's full
 // text: it is linked as EXCERPT beside NOTES rather than leading the row.
@@ -11,7 +12,7 @@
 import { readdirSync, readFileSync, writeFileSync, mkdirSync, cpSync, rmSync } from 'node:fs';
 import { join, extname, basename, posix } from 'node:path';
 import { marked } from 'marked';
-import { fetchEvents, subscribeUrl } from './calendar.js';
+import { fetchEvents, subscribeUrl, zonedStart } from './calendar.js';
 
 const OUT = '_site';
 const SITE_TITLE = 'Personhood Research Group';
@@ -22,6 +23,10 @@ const EXCERPT = /-excerpt$/;
 // used; the calendar also holds other series that must not appear on the site.
 const CALENDAR_ID = '2103a95d2dc21927d203f9e8933b72fc3e09dadda13dc1294517218621a19ae8@group.calendar.google.com';
 const CALENDAR_INCLUDE = /\bPersonhood Research Group\b|^PRG\b/i;
+
+// Sessions not on the calendar: [{ "date": "YYYY-MM-DD", "time": "HH:MM",
+// "timeZone": "Europe/Berlin" }]. `time` and `timeZone` are optional.
+const SESSIONS = 'sessions.json';
 
 // Standing documents. Unlike readings and notes these are undated: they are revised
 // in place as the group collects questions and nominations. Link to one from any
@@ -100,8 +105,26 @@ for (const r of readings) {
   if (EXCERPT.test(r.slug)) r.kind = 'excerpt';
 }
 
-const events = (await fetchEvents(CALENDAR_ID, { include: CALENDAR_INCLUDE }))
-  .map((e) => ({ ...e, kind: 'event' }));
+const calendarEvents = await fetchEvents(CALENDAR_ID, { include: CALENDAR_INCLUDE });
+
+// Sessions listed by hand in SESSIONS, for dates not (yet) on the calendar. A date
+// the calendar also has is taken from the calendar instead, so the two never
+// show the same session twice.
+let listed = [];
+try { listed = JSON.parse(readFileSync(SESSIONS, 'utf8')); } catch (err) {
+  if (err.code !== 'ENOENT') throw new Error(`${SESSIONS}: ${err.message}`);
+}
+const calendarDates = new Set(calendarEvents.map((e) => e.date));
+const manualEvents = listed
+  .filter((s) => !calendarDates.has(s.date))
+  .map((s) => {
+    const timeZone = s.timeZone ?? 'Europe/Berlin';
+    const start = s.time ? zonedStart(s.date, s.time, timeZone) : null;
+    if (s.time && !start) throw new Error(`${SESSIONS}: bad date or time in ${JSON.stringify(s)}`);
+    return { date: s.date, start, timeZone };
+  });
+
+const events = [...calendarEvents, ...manualEvents].map((e) => ({ ...e, kind: 'event' }));
 
 // One row per date: a session's notes, reading(s), excerpt(s) and calendar
 // event(s) share a card.
