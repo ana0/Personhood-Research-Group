@@ -38,6 +38,14 @@ questions these were nominated against are in [research questions](researchquest
   ninth to the nineteenth centuries, read as a way communities explained harm caused
   by nonhuman actors, and what that social function of trials suggests for the present.
   <https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1430586>
+- **Erik Hoel & Anthony Aguirre, "The Rights Monster: Legal, Ethical, and Scientific
+  Problems with AI Personhood" (2026)**, working paper — argues that natural
+  personhood for AI would require consciousness, which current LLMs are unlikely to
+  have, and that juristic, corporate-style personhood for AI is a slippery slope
+  towards a "rights monster" that disempowers humans. Recommends keeping AI under
+  the control of natural persons, registering AI agents, and building "qualiaphobic"
+  networks with minimal capacity for consciousness.
+  <https://therightsmonster.org/>
 - **Two working papers on AI, values, and liability** — the first reads Hume on the
   potential for values to emerge from repeated iteration against an objective or
   benchmark; the second considers existing liability regimes as applied to AI agents.
@@ -75,9 +83,6 @@ questions these were nominated against are in [research questions](researchquest
 - **G. W. F. Hegel, *Elements of the Philosophy of Right* (1820)** — the source Radin's
   "Property and Personhood" (read 11 October) is working from: Hegel treats property
   as the first external embodiment of the person's freedom.
-- **Kwame Gyekye, *An Essay on African Philosophical Thought: The Akan Conceptual
-  Scheme*** (Cambridge University Press, 1987; revised edition Temple University Press,
-  1995) — includes a sustained account of the Akan concept of a person.
 - **Giorgio Agamben, *The Use of Bodies*** (Stanford University Press, 2016; Italian
   2014), trans. Adam Kotsko — the concluding volume of the *Homo Sacer* series.
 - **Reza Negarestani, *Intelligence and Spirit*** (Urbanomic/Sequence Press, 2018) — an
@@ -86,8 +91,41 @@ questions these were nominated against are in [research questions](researchquest
 - **Joshua Bennett, *Being Property Once Myself: Blackness and the End of Man*** (Belknap
   Press of Harvard University Press, 2020) — reads the animals of African American
   literature as a critique of the category of "Man".
+- **Ned Howells-Whitaker & Seth Lazar, "Artificial Persons" (2026)**, preprint — argues
+  that Rawls's political conception of the person does not require sentience: a
+  non-sentient AI system with the two moral powers (a sense of justice and a
+  conception of the good) would be a person, not merely a moral patient. Current
+  systems lack these powers, and the paper calls for research into whether AI is
+  moving towards them.
+  <https://arxiv.org/abs/2607.08695>
+- **Simone de Beauvoir, *The Second Sex*** (1949) — "one is not born, but becomes, a
+  woman". Cited in the Making Up People session on the political and dangerous side of
+  labelling.
 
 ## Anthropology, history, and social theory
+
+- **Erving Goffman, *Stigma: Notes on the Management of Spoiled Identity*** (Prentice-Hall,
+  1963) — how people manage stigmatised identities in everyday interaction. Paired in
+  the Making Up People session with Hacking as the micro-level counterpart to his
+  macro-level account of how kinds of people are made.
+- **Rachel Aviv, *Strangers to Ourselves: Unsettled Minds and the Stories That Make Us***
+  (Farrar, Straus and Giroux, 2022) — case histories of people whose lives were shaped
+  by the psychiatric categories available to them, or not. Its account of a family
+  working through schizophrenia by religion rather than medicine came up in the Making
+  Up People session.
+- **James C. Scott, *Seeing Like a State: How Certain Schemes to Improve the Human
+  Condition Have Failed*** (Yale University Press, 1998) — how states make populations
+  legible by simplifying and standardising them. Brought in during the Making Up People
+  session on bureaucracies relying on fixed identities and counting people through
+  reductive categories.
+- **Thomas Babington Macaulay, "Minute on Education" (1835)** — the memo that made
+  English the administrative language of British India. Raised in the Making Up People
+  session as an example of a bureaucratic decision making up people generations later.
+- **M. Keith Chen, "The Effect of Language on Economic Behavior: Evidence from Savings
+  Rates, Health Behaviors, and Retirement Assets" (2013)**, *American Economic Review*
+  103(2) — speakers of languages that do not grammatically separate the present from
+  the future save more and smoke less. Came up in the Defecating Duck session on
+  language shaping thought; whether the link is causal was left open.
 
 - **Harvey Sacks, "On Doing 'Being Ordinary'"**, in J. Maxwell Atkinson & John Heritage
   (eds.), *Structures of Social Action* (Cambridge University Press, 1984) — being
@@ -103,6 +141,27 @@ questions these were nominated against are in [research questions](researchquest
 
 ## Life, sentience, and intelligence
 
+- **Erwin Schrödinger, *What Is Life?*** (Cambridge University Press, 1944) — raised
+  in the What Lives session as the kind of singular thinker worth reading in depth
+  rather than averaging across: life as something that keeps itself ordered by
+  "feeding on negative entropy", the ancestor of the entropy-based definitions
+  surveyed in that paper.
+- **Humberto R. Maturana & Francisco J. Varela, *Autopoiesis and Cognition: The
+  Realization of the Living*** (Reidel, 1980) — the source of autopoiesis: living
+  systems as self-producing networks that build and maintain their own boundary.
+  Put forward in the What Lives session as a preferred definition of life.
+- **Francisco J. Varela, *Principles of Biological Autonomy*** (North Holland, 1979)
+  — where Varela separates autopoiesis from the broader category of autonomy, or
+  organisational closure, which covers systems like corporations. It bears on the
+  question from the What Lives session of whether corporations are alive.
+- **Blaise Agüera y Arcas, *What Is Intelligence?*** (Antikythera/MIT Press, 2025) —
+  its opening section asks "What Is Life?", and defines life as something that can
+  predict its environment to meet its reproductive needs. By a co-author of "What
+  Lives?".
+- **Christopher Alexander, *The Nature of Order*, Book 1: *The Phenomenon of Life***
+  (Center for Environmental Structure, 2002) — an architect's metaphysics of a living
+  universe, in which life is a matter of degree present in buildings and places. Its
+  absence from "What Lives?", which surveyed only scientists, was noted in the session.
 - **Gregory Chaitin, "Toward a Mathematical Definition of 'Life'" (1979)**, in R. D.
   Levine & M. Tribus (eds.), *The Maximum Entropy Formalism* (MIT Press) — borrows
   compression and randomness from algorithmic information theory to measure the
@@ -114,6 +173,15 @@ questions these were nominated against are in [research questions](researchquest
   beings are sentient, across disorders of consciousness, fetuses, neural organoids,
   invertebrates, and AI. Open access.
   <https://global.oup.com/academic/product/the-edge-of-sentience-9780192870421>
+- **Shamil Chandaria, Anil Seth, Henry Shevlin, Murray Shanahan, Shane Legg et al.,
+  "From cacophony to hierarchy: a principled framework for assessing AI consciousness"
+  (2026)**, preprint — sorts the major theories of consciousness onto a five-level
+  hierarchy (behavioural, computational, causal-structural, organismic,
+  organism–environment), sets indicators at each level, and combines them into a
+  Bayesian credence. Its illustrative estimates for current LLMs run from under 0.01 to
+  about 0.8 depending on assumptions; it argues for "structured agnosticism" over
+  verdicts. Long: 150 pages.
+  <https://arxiv.org/abs/2609.35618>
 - **N. Katherine Hayles, *Unthought: The Power of the Cognitive Nonconscious*** (University
   of Chicago Press, 2017) — cognition without consciousness, in humans, other organisms,
   and technical systems.
@@ -177,12 +245,19 @@ digital context.
   long for a session:
   <https://lareviewofbooks.org/article/a-different-bargain-with-nature-on-annalee-newitzs-the-terraformers/>
   <https://www.andrewliptak.com/annalee-newitz-the-terrraformers-sci-fi-book-review/>
+- **Philip K. Dick, *Do Androids Dream of Electric Sheep?*** (1968), and *Blade
+  Runner* (1982) — electric animals, empathy tests for humanity, and the loss of the
+  "real". Came up in the Defecating Duck session.
 - **Ray Nayler, *The Mountain in the Sea*** — a meditation on nonhuman
   consciousness.
 - **Ray Nayler, *The Tusks of Extinction*** — novella, on related ground.
 - **Stanisław Lem, *The Invincible*** — the necroevolved swarm: collective cognition
   and intelligence without apparent sentience, consciousness, or experience.
 - **Peter Watts, *Blindsight*** — same problem from the other direction.
+- **Stanisław Lem, *Solaris*** (1961; also Andrei Tarkovsky's 1972 film) — a
+  planetary ocean that behaves as if alive yet shows no recognisable intent, malice,
+  or kindness, "like the weather". Raised in the What Lives session on whether life
+  requires intent.
 
 ## Media
 
