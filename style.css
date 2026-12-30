@@ -235,6 +235,8 @@ code { font-size: 0.9em; }
 .pub.next time.day { color: var(--now); }
 .pub.next .title a { color: var(--fg); }
 
+.badge.guest { background: var(--accent-soft); color: var(--accent-strong); }
+
 /* ---- Sidebar ---- */
 
 aside h2 {

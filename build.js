@@ -4,7 +4,8 @@
 //   MeetingNotes/YYYY-MM-DD-*.md  -> meetings/<slug>/index.html, linked from the schedule
 //   PAGES (standing documents)    -> <slug>/index.html
 //   Google Calendar (CALENDAR_ID)  -> meeting times, merged into the schedule by date
-//   sessions.json                 -> extra meeting times for dates not on the calendar
+//   sessions.json                 -> extra meeting times for dates not on the calendar,
+//                                    and the guest, if a session has one
 // Anything in those dated directories without a YYYY-MM-DD- prefix is ignored.
 // A reading whose slug ends in -excerpt is a companion to that session's full
 // text: it is linked as EXCERPT beside NOTES rather than leading the row.
@@ -25,7 +26,8 @@ const CALENDAR_ID = '2103a95d2dc21927d203f9e8933b72fc3e09dadda13dc1294517218621a
 const CALENDAR_INCLUDE = /\bPersonhood Research Group\b|^PRG\b/i;
 
 // Sessions not on the calendar: [{ "date": "YYYY-MM-DD", "time": "HH:MM",
-// "timeZone": "Europe/Berlin" }]. `time` and `timeZone` are optional.
+// "timeZone": "Europe/Berlin", "guest": "Name" }]. All but `date` are optional.
+// `guest` marks a guest session, and applies even if the date is on the calendar.
 const SESSIONS = 'sessions.json';
 
 // Standing documents. Unlike readings and notes these are undated: they are revised
@@ -114,6 +116,7 @@ let listed = [];
 try { listed = JSON.parse(readFileSync(SESSIONS, 'utf8')); } catch (err) {
   if (err.code !== 'ENOENT') throw new Error(`${SESSIONS}: ${err.message}`);
 }
+const guests = new Map(listed.filter((s) => s.guest).map((s) => [s.date, s.guest]));
 const calendarDates = new Set(calendarEvents.map((e) => e.date));
 const manualEvents = listed
   .filter((s) => !calendarDates.has(s.date))
@@ -184,6 +187,7 @@ function row(day) {
     : `<span class="tba">${day.date >= today ? 'Reading to be announced' : 'No reading posted'}</span>`;
   const times = day.events.filter((e) => e.start).map((e) =>
     `<time class="at" datetime="${e.start.toISOString()}">${clock(e)}</time>`);
+  const guest = guests.get(day.date);
   const actions = [
     ...(lead === day.meetings ? [] : day.meetings).map((m) => link(m, 'Meeting notes', 'btn')),
     ...(lead === day.excerpts ? [] : day.excerpts).map((r) => link(r, 'Excerpt', 'btn')),
@@ -192,7 +196,8 @@ function row(day) {
   return `  <li class="card pub" id="session-${day.date}" data-date="${day.date}">
     <div class="pub-head">
       <div class="when"><time class="day" datetime="${day.date}">${longDate(day.date)}</time>${
-        times.length ? ` <span class="times">${times.join(', ')}</span>` : ''}</div>
+        times.length ? ` <span class="times">${times.join(', ')}</span>` : ''}</div>${
+        guest ? `\n      <span class="badge guest">Guest session: ${escape(guest)}</span>` : ''}
     </div>
     <h3 class="title">${title}</h3>${
       actions.length ? `\n    <div class="actions">${actions.join('')}</div>` : ''}
