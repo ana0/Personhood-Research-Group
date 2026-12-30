@@ -234,7 +234,9 @@ code { font-size: 0.9em; }
 .pub.next time.day { color: var(--now); }
 .pub.next .title a { color: var(--fg); }
 
-.badge.guest { background: var(--accent-soft); color: var(--accent-strong); }
+/* The date's line box already leaves space above the badge, so the larger margin goes
+   below it, making the two gaps look equal. */
+.badge.guest { margin: 0.1rem 0 0.35rem; background: var(--accent-soft); color: var(--accent-strong); }
 
 /* ---- Sidebar ---- */
 
